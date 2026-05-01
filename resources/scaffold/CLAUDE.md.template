@@ -1,0 +1,39 @@
+# Инструкции для Claude — проект ВКР
+
+> **Тема:** {{TOPIC}}
+> **Студент:** {{STUDENT_FIO}}, группа {{GROUP}}
+> **Направление:** {{DIRECTION}}
+> **Институт:** {{INSTITUTE}}, **кафедра:** {{DEPARTMENT}}
+> **Научный руководитель:** {{ADVISOR_FIO}}
+> **Год:** {{YEAR}}
+
+## Workflow
+
+1. git pull --ff-only
+2. bd list --status in_progress --label vkr — recovery
+3. bd ready --label vkr --limit 100 — следующая задача (отсортировать priority+created_at, отфильтровать non-task)
+4. bd update <id> --claim
+5. Прочитать context: docs/style-guide.md, docs/sources.md, docs/glossary.md, docs/narrative.md
+6. Написать секцию в text/<NN-имя.md>
+7. Обновить sources.md если новые источники
+8. bd update <id> --notes "..."
+9. bd close <id> --reason "..."
+10. git add . && git commit && git push
+11. Цикл если есть ready задачи и не превышен лимит — вернуться к 1.
+
+## Правила
+
+- Русский, безличный научный стиль.
+- Каждое утверждение со ссылкой [N] на sources.md.
+- en-dash – везде, em-dash — запрещён.
+- Title Case в спецзаголовках; без цифр в тексте заголовков.
+- Сквозная нумерация рисунков и таблиц.
+- alt-text пустой: ![](path).
+- **bold** только в text/00-abstract.md.
+- Никогда git revert, push --force, --no-verify.
+
+## Команды
+
+- vkr-author audit
+- vkr-author build
+- vkr-author review-prep

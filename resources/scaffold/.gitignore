@@ -1,0 +1,13 @@
+*.docx
+!template/blank-template.docx
+!template/titlepage-filled.docx
+__pycache__/
+*.pyc
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+.DS_Store
+*.tmp
+*.bak
+*~

@@ -1,0 +1,24 @@
+# Generated artifacts (project-side, not skill-side)
+*.docx
+!resources/template/blank-template.docx
+
+# Python
+__pycache__/
+*.pyc
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Temp
+*.tmp
+*.bak
+*~
+
+# Local test outputs
+test-output/
